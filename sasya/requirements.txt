@@ -1,0 +1,26 @@
+# Core (required to run the prototype)
+fastapi>=0.104
+uvicorn[standard]>=0.24
+pydantic>=2.4
+python-multipart>=0.0.6   # required for the /scan image-upload endpoint
+requests>=2.31            # live weather via Open-Meteo (falls back to mock if offline)
+
+# Image disease detection (Track 1 leaf scan)
+# torch>=2.1               # deep-learning runtime
+# torchvision>=0.16        # ResNet50 + image transforms
+# pillow>=10.0             # image decoding
+timm>=1.0                  # EfficientNet-B4 backbone (preferred disease model)
+
+# Model training only (not needed to run the app)
+# datasets>=2.19           # PlantVillage download for ml/train_efficientnet_b4.py
+
+# Live Sentinel-2 NDVI (Track 1) — falls back to mock until authenticated
+earthengine-api>=1.0
+
+# Gemini multilingual advisory (optional) — set GEMINI_API_KEY to enable
+google-genai>=1.0
+
+# Optional — deepen toward final build
+# geemap>=0.30             # map rendering for NDVI
+# scikit-learn>=1.3        # learning-to-rank upgrade for recommender
+# shap>=0.44              # SHAP explanations for the ranker
