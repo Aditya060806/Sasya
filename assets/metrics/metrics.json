@@ -1,0 +1,27 @@
+{
+  "n_images": 10878,
+  "n_classes": 38,
+  "accuracy": 0.9913,
+  "macro_f1": 0.9875,
+  "macro_precision": 0.9885,
+  "macro_recall": 0.9866,
+  "weighted_f1": 0.9912,
+  "mean_confidence_correct": 0.8664,
+  "mean_confidence_incorrect": 0.4563,
+  "per_crop_accuracy": {
+    "Pepper, bell": 0.9919,
+    "Tomato": 0.9876,
+    "Corn (maize)": 0.9754,
+    "Orange": 0.9991,
+    "Potato": 0.9744,
+    "Grape": 0.9926,
+    "Squash": 1.0,
+    "Blueberry": 1.0,
+    "Peach": 0.9981,
+    "Raspberry": 1.0,
+    "Apple": 0.9937,
+    "Soybean": 0.999,
+    "Strawberry": 1.0,
+    "Cherry (including sour)": 0.9923
+  }
+}
