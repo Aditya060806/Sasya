@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/outcomes.db
+.env
+ee-key.json
+*.token
+tok.txt
+ee-err.txt
+ee-out.txt
+models/*.pth
+_leaf.jpg

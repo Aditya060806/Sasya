@@ -1,0 +1,30 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+.env
+
+# ---- Large model weights (kept out of git; regenerate via ml/ scripts) ----
+*.pth
+sasya/models/
+
+# ---- Runtime data ----
+*.db
+sasya/data/outcomes.db
+
+# ---- Credentials / tokens (never commit) ----
+ee-key.json
+*.token
+tok.txt
+*.pem
+*.key
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
