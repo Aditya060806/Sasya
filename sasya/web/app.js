@@ -3,7 +3,10 @@
    Endpoints: /health /catalog /scan/status /scan /advisory /ndvi/tile /chat
               /outcomes /retrain
    ============================================================================ */
-const API = ""; // same origin
+// API base: same-origin by default (FastAPI serves the UI at /ui). When the dashboard
+// is hosted separately from the backend (e.g. static frontend on Vercel), set
+// window.SASYA_API_BASE in config.js to the deployed backend URL.
+const API = ((typeof window !== "undefined" && window.SASYA_API_BASE) || "").replace(/\/+$/, "");
 let ndviChart = null, riskRadar = null, econChart = null, map = null, marker = null, ndviLayer = null, ndviLegend = null;
 let lastSub = null, lastEcon = null;
 let catalogCache = [], leafFile = null, lastField = null;
