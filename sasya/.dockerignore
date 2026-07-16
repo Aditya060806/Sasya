@@ -1,0 +1,12 @@
+models/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+data/outcomes.db
+*.db
+ml/
+*.md
+.git/
+.venv/
+venv/
