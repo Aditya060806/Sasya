@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sasya Dashboard - Analyse a field</title>
+  <link rel="icon" href="assets/sasya-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <script>
+    (function () {
+      try { var t = localStorage.getItem("sasya-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce) document.documentElement.classList.add("gsap-ready");
+    })();
+  </script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="load-bar" id="loadBar" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="app-nav">
+    <div class="container">
+      <div class="left">
+        <a class="brand" href="index.html"><img src="assets/sasya-mark.png" alt="" /><span class="brand-name">Sasya<span>सस्य</span></span></a>
+        <a class="back-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Overview</a>
+      </div>
+      <div class="nav-actions">
+        <div class="app-status" id="apiStatus"><span class="live-dot"></span> connecting</div>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme">
+          <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- WORKFLOW STRIP -->
+  <div class="workstrip">
+    <div class="container">
+      <div class="wstep active"><span class="wn">1</span><span class="wl">Set the field</span></div>
+      <div class="wstep-sep"></div>
+      <div class="wstep"><span class="wn">2</span><span class="wl">Read the risk</span></div>
+      <div class="wstep-sep"></div>
+      <div class="wstep"><span class="wn">3</span><span class="wl">Get the biological</span></div>
+      <div class="wstep-sep"></div>
+      <div class="wstep"><span class="wn">4</span><span class="wl">See the money case</span></div>
+      <div class="wstep-sep"></div>
+      <div class="wstep"><span class="wn">5</span><span class="wl">Log the outcome</span></div>
+    </div>
+  </div>
+
+  <div class="dash-intro">
+    <h1>Analyse a field</h1>
+    <p>Live risk, the right biological product and the money case for one field, end to end. Drop a pin to begin.</p>
+    <div class="dash-kpis">
+      <div class="kpi">
+        <span class="kpi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <div><div class="kpi-n" id="kpiProducts" data-count="16">0</div><div class="kpi-l">Biological products</div></div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div><div class="kpi-n"><span data-count="99.1" data-dec="1">0</span>%</div><div class="kpi-l">Model accuracy</div></div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span>
+        <div><div class="kpi-n" data-count="38">0</div><div class="kpi-l">Disease classes</div></div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-6 8-9 16-9 0 8-3 16-9 16z"/><path d="M4 20c3-4 6-6 10-8"/></svg></span>
+        <div><div class="kpi-n" data-count="14">0</div><div class="kpi-l">Crops covered</div></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="dash">
+    <!-- INPUT -->
+    <section class="panel input-panel d-reveal">
+      <div class="panel-head">
+        <h2><span class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span> Field input</h2>
+      </div>
+      <div class="grid2">
+        <label class="field"><span class="lbl">Latitude</span><input id="lat" type="number" step="0.0001" value="30.9000" /></label>
+        <label class="field"><span class="lbl">Longitude</span><input id="lon" type="number" step="0.0001" value="75.8500" /></label>
+      </div>
+      <label class="field"><span class="lbl">Crop</span><select id="crop"></select></label>
+      <div class="grid2">
+        <label class="field"><span class="lbl">Region</span>
+          <select id="region">
+            <option value="north">North</option><option value="south">South</option>
+            <option value="east">East</option><option value="west">West</option>
+            <option value="default">Default</option>
+          </select>
+        </label>
+        <label class="field"><span class="lbl">Growth stage</span>
+          <select id="stage">
+            <option value="sowing">Sowing</option><option value="vegetative" selected>Vegetative</option>
+            <option value="flowering">Flowering</option><option value="fruiting">Fruiting</option>
+          </select>
+        </label>
+      </div>
+      <label class="field"><span class="lbl">Advisory language</span>
+        <select id="language">
+          <option value="en">English</option><option value="hi">Hindi</option>
+          <option value="pa">Punjabi</option><option value="ta">Tamil</option>
+          <option value="te">Telugu</option><option value="bn">Bengali</option>
+          <option value="mr">Marathi</option>
+        </select>
+      </label>
+      <button id="analyzeBtn" class="btn btn-primary btn-block btn-lg">
+        Analyse field
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <div id="map"></div>
+      <p class="hint">Click the map to drop the field location, or drag the marker.</p>
+    </section>
+
+    <div class="dash-main">
+    <!-- RISK -->
+    <section class="panel d-reveal">
+      <div class="panel-head">
+        <h2><span class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0z"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span> Risk intelligence <span class="tk">Track 1</span></h2>
+      </div>
+      <div id="riskEmpty" class="empty"><span class="empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>Run an analysis to read this field's risk.</div>
+      <div id="riskContent" class="hidden">
+        <div class="riskgauge">
+          <div class="gauge-big" id="riskGauge"><div class="gv" id="riskScore">0</div></div>
+          <div>
+            <div class="gaugeband" id="riskBand">band</div>
+            <div class="risk-caption" id="riskCaption">composite of vegetation, weather and soil</div>
+          </div>
+        </div>
+        <div class="subscores" id="subScores"></div>
+        <div class="chart-grid">
+          <div class="chart-wrap"><div class="chart-cap">Risk profile</div><canvas id="riskRadar" height="168"></canvas></div>
+          <div class="chart-wrap"><div class="chart-cap">Vegetation and moisture</div><canvas id="ndviChart" height="168"></canvas></div>
+        </div>
+        <ul class="warnings" id="warnings"></ul>
+        <div class="chips" id="problemChips"></div>
+      </div>
+    </section>
+
+    <!-- LEAF SCAN -->
+    <section class="panel d-reveal">
+      <div class="panel-head">
+        <h2><span class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span> Leaf disease scan <span class="tk">Track 1</span></h2>
+        <span id="scanBadge" class="badge badge-prior">checking</span>
+      </div>
+      <label class="filedrop" for="leafFile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        <span id="fileLabel">Choose or drop a leaf image</span>
+        <input id="leafFile" type="file" accept="image/*" hidden />
+      </label>
+      <img id="leafPreview" class="leafprev hidden" alt="Selected leaf preview" />
+      <button id="scanBtn" class="btn btn-ghost btn-block" style="margin-top:12px" disabled>Detect disease</button>
+      <div id="scanResult"></div>
+    </section>
+
+    <!-- RECOMMENDATIONS -->
+    <section class="panel d-reveal">
+      <div class="panel-head">
+        <h2><span class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7z"/><path d="m9 12 2 2 4-4"/></svg></span> Biological products <span class="tk">Track 2</span></h2>
+      </div>
+      <div id="recEmpty" class="empty"><span class="empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7z"/><path d="m9 12 2 2 4-4"/></svg></span>Recommendations appear after analysis or a leaf scan.</div>
+      <div id="recList"></div>
+    </section>
+
+    <!-- ADVISORY -->
+    <section class="panel d-reveal">
+      <div class="panel-head">
+        <h2><span class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> Farmer advisory <span class="tk">PS-03</span></h2>
+      </div>
+      <div id="advisoryBox" class="advisory empty"><span class="empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Your multilingual, grounded advisory will appear here after analysis.</div>
+    </section>
+
+    <!-- ECONOMICS -->
+    <section class="panel d-reveal">
+      <div class="panel-head">
+        <h2><span class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 3-3 3 3 5-6"/></svg></span> Yield and ROI <span class="tk">PS-07</span></h2>
+      </div>
+      <div id="econEmpty" class="empty"><span class="empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 3-3 3 3 5-6"/></svg></span>Economics appear after analysis.</div>
+      <div id="econContent" class="hidden">
+        <div class="econrow">
+          <div class="econstat"><div class="lbl">Net profit</div><div class="val mono" id="econNet">-</div></div>
+          <div class="econstat"><div class="lbl">ROI</div><div class="val mono" id="econRoi">-</div></div>
+        </div>
+        <div class="chart-wrap" style="margin-top:14px"><div class="chart-cap">Yield with vs without biological</div><canvas id="econChart" height="150"></canvas></div>
+        <div class="econyield">
+          <div>Without biological <b id="econWithout">-</b> t</div>
+          <div>With biological <b id="econWith">-</b> t</div>
+        </div>
+        <div class="attrib">
+          <div class="attrlbl">Yield attribution</div>
+          <div class="attrbar"><span id="attrBio"></span><span id="attrRisk"></span></div>
+          <div class="attrlegend">
+            <span><i class="dot-bio"></i> Biological gain <b id="attrBioT">-</b>t</span>
+            <span><i class="dot-risk"></i> Risk-loss recoverable <b id="attrRiskT">-</b>t</span>
+          </div>
+        </div>
+        <p class="hint" id="econNote"></p>
+      </div>
+    </section>
+
+    <!-- LEARNING -->
+    <section class="panel d-reveal">
+      <div class="panel-head">
+        <h2><span class="panel-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg></span> Outcome tracking and learning <span class="tk">Track 3</span></h2>
+      </div>
+      <div class="grid2">
+        <label class="field"><span class="lbl">Field ID</span><input id="oField" value="F001" /></label>
+        <label class="field"><span class="lbl">Product</span><select id="oProduct"></select></label>
+      </div>
+      <div class="grid2">
+        <label class="field"><span class="lbl">Success rating (0 to 1)</span><input id="oRating" type="number" min="0" max="1" step="0.05" value="0.9" /></label>
+        <label class="field"><span class="lbl">Yield change (%)</span><input id="oYield" type="number" step="0.5" value="8" /></label>
+      </div>
+      <div class="row">
+        <button id="logBtn" class="btn btn-ghost">Log outcome</button>
+        <button id="retrainBtn" class="btn btn-primary">Retrain and show lift</button>
+        <button id="seedBtn" class="btn btn-ghost btn-sm">Seed demo outcomes</button>
+      </div>
+      <div id="learnResult" class="learnresult"></div>
+    </section>
+    </div>
+  </main>
+
+  <!-- CHAT -->
+  <button id="chatToggle" class="chat-fab" title="Ask Sasya" aria-label="Open Sasya assistant" aria-expanded="false">
+    <span class="fab-ring" aria-hidden="true"></span>
+    <svg class="fab-ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <svg class="fab-ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+
+  <div id="chatPanel" class="chat-panel" aria-hidden="true" role="dialog" aria-label="Sasya assistant">
+    <div class="chat-head">
+      <div class="chat-id">
+        <span class="chat-av"><img src="assets/sasya-mark.png" alt="" /></span>
+        <div class="chat-meta">
+          <div class="chat-name">Sasya AI</div>
+          <div class="chat-status"><span class="live-dot"></span> <span id="chatStatusText">Biological crop assistant</span></div>
+        </div>
+      </div>
+      <div class="chat-head-actions">
+        <button id="chatClear" class="chat-icon-btn" title="New chat" aria-label="Clear conversation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+        </button>
+        <button id="chatClose" class="chat-icon-btn" title="Close" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="chatBody" class="chat-body">
+      <div class="chat-msg bot">
+        <span class="msg-av"><img src="assets/sasya-mark.png" alt="" /></span>
+        <div class="msg-col"><div class="bubble">Namaste. Ask me about biological products for your crop: diseases, pests, stress or soil. I will use your current field if you have analysed one.</div></div>
+      </div>
+      <div class="chat-suggest" id="chatSuggest">
+        <button class="sug" type="button">Which biological for leaf blight?</button>
+        <button class="sug" type="button">Best product for sandy loam soil?</button>
+        <button class="sug" type="button">When should I apply it?</button>
+      </div>
+    </div>
+    <div class="chat-input">
+      <input id="chatText" type="text" placeholder="Ask about a crop, disease or product" autocomplete="off" />
+      <button id="chatSend" class="chat-send" aria-label="Send message" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
