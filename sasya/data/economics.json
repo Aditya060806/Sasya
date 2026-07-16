@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "price_note": "MSP crops use official Minimum Support Price 2024-25 (Govt of India, CACP), in INR/ton (= MSP INR/quintal x 10). Non-MSP horticulture crops use indicative market prices and are best served live via the Agmarknet adapter (set DATAGOV_API_KEY).",
+    "yield_note": "yield_t_ha = indicative national-average yield (Directorate of Economics & Statistics / Agricultural Statistics at a Glance). Real field yield varies by region and management.",
+    "cost_note": "base_cost_inr_per_ha = indicative cultivation cost; varies by region.",
+    "currency": "INR",
+    "msp_year": "2024-25"
+  },
+  "default": {"yield_t_ha": 3.0, "price_inr_per_ton": 20000, "price_source": "indicative", "base_cost_inr_per_ha": 40000},
+  "crops": {
+    "rice":        {"yield_t_ha": 2.8,  "price_inr_per_ton": 23000, "price_source": "MSP 2024-25", "base_cost_inr_per_ha": 45000},
+    "wheat":       {"yield_t_ha": 3.5,  "price_inr_per_ton": 24250, "price_source": "MSP 2024-25", "base_cost_inr_per_ha": 40000},
+    "maize":       {"yield_t_ha": 3.2,  "price_inr_per_ton": 22250, "price_source": "MSP 2024-25", "base_cost_inr_per_ha": 35000},
+    "cotton":      {"yield_t_ha": 1.6,  "price_inr_per_ton": 71210, "price_source": "MSP 2024-25 (medium staple, seed cotton)", "base_cost_inr_per_ha": 50000},
+    "chickpea":    {"yield_t_ha": 1.1,  "price_inr_per_ton": 56500, "price_source": "MSP 2024-25 (gram)", "base_cost_inr_per_ha": 30000},
+    "pigeonpeas":  {"yield_t_ha": 0.9,  "price_inr_per_ton": 75500, "price_source": "MSP 2024-25 (tur/arhar)", "base_cost_inr_per_ha": 32000},
+    "lentil":      {"yield_t_ha": 0.9,  "price_inr_per_ton": 67000, "price_source": "MSP 2024-25 (masur)", "base_cost_inr_per_ha": 30000},
+    "mungbean":    {"yield_t_ha": 0.5,  "price_inr_per_ton": 86820, "price_source": "MSP 2024-25 (moong)", "base_cost_inr_per_ha": 28000},
+    "blackgram":   {"yield_t_ha": 0.6,  "price_inr_per_ton": 74000, "price_source": "MSP 2024-25 (urad)", "base_cost_inr_per_ha": 28000},
+    "soybean":     {"yield_t_ha": 1.1,  "price_inr_per_ton": 48920, "price_source": "MSP 2024-25", "base_cost_inr_per_ha": 32000},
+    "jute":        {"yield_t_ha": 2.7,  "price_inr_per_ton": 53350, "price_source": "MSP 2024-25", "base_cost_inr_per_ha": 40000},
+    "sugarcane":   {"yield_t_ha": 80.0, "price_inr_per_ton": 3400,  "price_source": "FRP 2024-25", "base_cost_inr_per_ha": 90000},
+    "mothbeans":   {"yield_t_ha": 0.4,  "price_inr_per_ton": 88000, "price_source": "MSP 2024-25 (moth)", "base_cost_inr_per_ha": 22000},
+    "kidneybeans": {"yield_t_ha": 1.2,  "price_inr_per_ton": 80000, "price_source": "market (indicative)", "base_cost_inr_per_ha": 40000},
+    "banana":      {"yield_t_ha": 35.0, "price_inr_per_ton": 15000, "price_source": "market (indicative)", "base_cost_inr_per_ha": 120000},
+    "grapes":      {"yield_t_ha": 22.0, "price_inr_per_ton": 45000, "price_source": "market (indicative)", "base_cost_inr_per_ha": 150000},
+    "coffee":      {"yield_t_ha": 1.0,  "price_inr_per_ton": 250000,"price_source": "market (indicative)", "base_cost_inr_per_ha": 120000},
+    "orange":      {"yield_t_ha": 12.0, "price_inr_per_ton": 25000, "price_source": "market (indicative)", "base_cost_inr_per_ha": 100000},
+    "apple":       {"yield_t_ha": 12.0, "price_inr_per_ton": 60000, "price_source": "market (indicative)", "base_cost_inr_per_ha": 150000},
+    "mango":       {"yield_t_ha": 9.0,  "price_inr_per_ton": 40000, "price_source": "market (indicative)", "base_cost_inr_per_ha": 90000},
+    "pomegranate": {"yield_t_ha": 13.0, "price_inr_per_ton": 60000, "price_source": "market (indicative)", "base_cost_inr_per_ha": 130000},
+    "papaya":      {"yield_t_ha": 45.0, "price_inr_per_ton": 12000, "price_source": "market (indicative)", "base_cost_inr_per_ha": 90000},
+    "muskmelon":   {"yield_t_ha": 18.0, "price_inr_per_ton": 15000, "price_source": "market (indicative)", "base_cost_inr_per_ha": 60000},
+    "watermelon":  {"yield_t_ha": 25.0, "price_inr_per_ton": 8000,  "price_source": "market (indicative)", "base_cost_inr_per_ha": 55000},
+    "tomato":      {"yield_t_ha": 25.0, "price_inr_per_ton": 12000, "price_source": "market (indicative)", "base_cost_inr_per_ha": 90000},
+    "potato":      {"yield_t_ha": 23.0, "price_inr_per_ton": 12000, "price_source": "market (indicative)", "base_cost_inr_per_ha": 80000},
+    "pepper":      {"yield_t_ha": 18.0, "price_inr_per_ton": 20000, "price_source": "market (indicative)", "base_cost_inr_per_ha": 90000}
+  }
+}
